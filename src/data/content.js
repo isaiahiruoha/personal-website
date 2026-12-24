@@ -98,7 +98,7 @@ export const education = [
     degree: 'Bachelor of Applied Science, Computer Engineering',
     specialization: 'Concentration in Artificial Intelligence',
     date: 'Sep 2022 - Apr 2027',
-    grade: 'GPA: 4.1/4.3',
+    grade: 'GPA: 3.9/4.0',
   },
   {
     school: "Smith School of Business at Queen's University",
