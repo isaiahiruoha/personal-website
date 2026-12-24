@@ -14,6 +14,9 @@ import { prefersReducedMotion, scrollToInitialHash, setLenis } from './lib/scrol
 import { installClickTracking, installSectionTracking } from './lib/analytics';
 import { profile } from './data/content';
 
+// Shows 2027 ahead of the new year, then follows the calendar.
+const COPYRIGHT_YEAR = Math.max(2027, new Date().getFullYear());
+
 function App() {
   useEffect(() => {
     const stopClicks = installClickTracking();
@@ -83,7 +86,7 @@ function App() {
         <Contact />
       </main>
       <footer className="footer">
-        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <p>© {COPYRIGHT_YEAR} {profile.name}</p>
       </footer>
     </>
   );

@@ -29,7 +29,7 @@ describe('App', () => {
     expect(screen.getAllByText('Software Development Engineering Intern')).toHaveLength(2);
     expect(screen.getByText('Sep 2025 - Jun 2026')).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/eventually/i);
-    expect(document.body.textContent).toContain(`© ${new Date().getFullYear()} Isaiah Iruoha`);
+    expect(document.body.textContent).toContain(`© ${Math.max(2027, new Date().getFullYear())} Isaiah Iruoha`);
   });
 
   it('lists every extracurricular when its tab is opened', () => {
