@@ -10,7 +10,7 @@ import Experience from './Experience';
 import Project from './Project';
 import Contact from './Contact';
 import CustomCursor from './components/CustomCursor';
-import { prefersReducedMotion, setLenis } from './lib/scroll';
+import { prefersReducedMotion, scrollToInitialHash, setLenis } from './lib/scroll';
 import { installClickTracking, installSectionTracking } from './lib/analytics';
 import { profile } from './data/content';
 
@@ -43,7 +43,10 @@ function App() {
       resizeObserver.disconnect();
     };
 
-    if (reduced) return stopObserving;
+    if (reduced) {
+      scrollToInitialHash();
+      return stopObserving;
+    }
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -52,6 +55,7 @@ function App() {
       touchMultiplier: 2,
     });
     setLenis(lenis);
+    scrollToInitialHash();
 
     let rafId;
     const raf = (time) => {

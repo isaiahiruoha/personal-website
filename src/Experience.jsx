@@ -19,7 +19,7 @@ const INITIALS = {
 const initialsFor = (company) =>
   INITIALS[company] ?? company.split(' ').map((word) => word[0]).slice(0, 3).join('').toUpperCase();
 
-function CompanyLogo({ company, logoUrl, size }) {
+function CompanyLogo({ company, logoUrl, darkLogoUrl, size }) {
   const [failed, setFailed] = useState(false);
 
   if (failed || !logoUrl) {
@@ -30,17 +30,25 @@ function CompanyLogo({ company, logoUrl, size }) {
     );
   }
 
-  return (
+  const image = (src, className) => (
     <img
-      src={logoUrl}
+      src={src}
       width={size?.[0]}
       height={size?.[1]}
       alt=""
-      className="company-logo"
+      className={className}
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
     />
+  );
+
+  if (!darkLogoUrl) return image(logoUrl, 'company-logo');
+  return (
+    <>
+      {image(logoUrl, 'company-logo company-logo-light')}
+      {image(darkLogoUrl, 'company-logo company-logo-dark')}
+    </>
   );
 }
 
@@ -75,7 +83,7 @@ function WorkTimeline() {
             </div>
             <div className="timeline-company-row">
               <p className="timeline-company">{job.company}</p>
-              <CompanyLogo company={job.company} logoUrl={job.logo} size={job.logoSize} />
+              <CompanyLogo company={job.company} logoUrl={job.logo} darkLogoUrl={job.logoDark} size={job.logoSize} />
             </div>
             <Meta date={job.date} location={job.location} />
             <p className="timeline-description">
@@ -184,7 +192,7 @@ function Experience() {
               role="tab"
               id={`tab-${tab.id}`}
               aria-selected={selected}
-              aria-controls={`panel-${tab.id}`}
+              aria-controls={selected ? `panel-${tab.id}` : undefined}
               tabIndex={selected ? 0 : -1}
               className={`tab-button ${selected ? 'active' : ''}`}
               onClick={() => selectTab(tab.id)}

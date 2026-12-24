@@ -25,6 +25,7 @@ export const workExperience = [
     description: 'Amazon MWAA: shipped in-console CloudWatch monitoring and one-click recommended alarms',
     link: 'https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-mwaa-cloudwatch-monitoring/',
     logo: '/assets/logos/aws.webp',
+    logoDark: '/assets/logos/aws-dark.webp',
     logoSize: [110, 66],
   },
   {
@@ -44,8 +45,9 @@ export const workExperience = [
     date: 'May 2025 - Aug 2025',
     location: 'Vancouver, BC',
     description: 'Apache Airflow: automated Batch and Lambda executor testing behind a public dashboard',
-    link: 'https://aws-mwaa.github.io/',
+    link: 'https://aws-mwaa.github.io/open-source/system-tests/dashboard.html',
     logo: '/assets/logos/aws.webp',
+    logoDark: '/assets/logos/aws-dark.webp',
     logoSize: [110, 66],
   },
   {

@@ -49,6 +49,8 @@ function TypingText({ text, delay, startDelay = 0 }) {
     const textEl = textRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
+    // Without canvas support the bio simply stays readable.
+    if (!ctx) return undefined;
     let points = [];
     let restoreTimer = 0;
     let restoreFrame = 0;
@@ -142,6 +144,9 @@ function TypingText({ text, delay, startDelay = 0 }) {
 }
 
 function Welcome() {
+  // On touch screens the portrait only drags sideways, so a vertical swipe that starts on it still scrolls the page.
+  const [dragAxis] = useState(() => (window.matchMedia('(pointer: coarse)').matches ? 'x' : true));
+
   return (
     <section className="welcome-section" id="about" aria-labelledby="hero-name">
       <h1 id="hero-name">{profile.name}</h1>
@@ -153,12 +158,12 @@ function Welcome() {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
-          drag
+          drag={dragAxis}
           dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
           dragElastic={0.8}
           dragTransition={{ bounceStiffness: 300, bounceDamping: 15 }}
           whileDrag={{ scale: 1.05, cursor: 'grabbing' }}
-        onDragStart={() => trackOnce('portrait_drag')}
+          onDragStart={() => trackOnce('portrait_drag')}
           style={{ cursor: 'grab' }}
         >
           <div className="blob-wrapper">

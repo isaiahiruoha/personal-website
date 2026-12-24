@@ -4,6 +4,9 @@ import { track } from '../lib/analytics';
 
 const STORAGE_KEY = 'theme';
 
+// Browser UI colour per theme; matches --bg in App.css and the pre-paint script in index.html.
+const THEME_COLORS = { light: '#f5f5f5', dark: '#1a1a1a' };
+
 // index.html sets data-theme before first paint, so React starts from whatever the page already shows.
 const currentTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
@@ -22,6 +25,7 @@ function applyTheme(theme, { persist, animate }) {
     window.setTimeout(() => root.classList.remove('theme-transition'), 350);
   }
   root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   if (persist) {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);

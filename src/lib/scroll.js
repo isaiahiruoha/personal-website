@@ -22,12 +22,13 @@ function finish() {
   programmaticScroll = false;
 }
 
-export function scrollToSection(id) {
+export function scrollToSection(id, { instant = false } = {}) {
   const target = id === 'about' ? 0 : document.getElementById(id);
   if (target === null) return;
 
   const navHeight = document.getElementById('navbar')?.offsetHeight ?? 0;
-  const immediate = prefersReducedMotion();
+  const immediate = instant || prefersReducedMotion();
+  window.clearTimeout(programmaticTimer);
   programmaticScroll = true;
   // Safety net in case the scroll is interrupted and never reports completion.
   programmaticTimer = window.setTimeout(finish, 2000);
@@ -43,4 +44,14 @@ export function scrollToSection(id) {
   if (window.location.hash !== `#${id}`) {
     window.history.replaceState(null, '', id === 'about' ? window.location.pathname : `#${id}`);
   }
+}
+
+// The page renders after the browser has already looked for the URL's #section, so a shared section link
+// has to be followed here. Reloads and back/forward keep the scroll position the browser restores.
+export function scrollToInitialHash() {
+  const id = window.location.hash.slice(1);
+  if (!id || !document.getElementById(id)) return;
+  const [navigation] = window.performance.getEntriesByType?.('navigation') ?? [];
+  if (navigation && navigation.type !== 'navigate') return;
+  scrollToSection(id, { instant: true });
 }

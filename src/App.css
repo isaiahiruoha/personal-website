@@ -429,7 +429,6 @@ button {
   justify-content: center;
   align-items: center;
   margin: clamp(3.2rem, 6vh, 6.4rem) 0;
-  touch-action: none;
   user-select: none;
 }
 
@@ -752,6 +751,16 @@ button {
   height: 2.2rem;
   max-width: 6.4rem;
   object-fit: contain;
+}
+
+/* Logos with dark lettering ship a second file for the dark theme. */
+.company-logo-dark,
+[data-theme='dark'] .company-logo-light {
+  display: none;
+}
+
+[data-theme='dark'] .company-logo-dark {
+  display: block;
 }
 
 .company-initials {

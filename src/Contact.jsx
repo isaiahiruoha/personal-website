@@ -8,18 +8,20 @@ function Contact() {
       <h2 className="section-header" id="contact-heading" data-aos="fade-up">
         Contact
       </h2>
-      <a
-        href={profile.resumeUrl}
-        className="btn-resume"
-        data-event="resume_click"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-aos="fade-up"
-      >
-        Resume PDF
-        <ChevronRight size={20} strokeWidth={2.5} aria-hidden="true" />
-        <span className="visually-hidden"> (opens in a new tab)</span>
-      </a>
+      {/* The reveal lives on a wrapper because AOS's transform would override the button's hover lift. */}
+      <div data-aos="fade-up">
+        <a
+          href={profile.resumeUrl}
+          className="btn-resume"
+          data-event="resume_click"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Resume PDF
+          <ChevronRight size={20} strokeWidth={2.5} aria-hidden="true" />
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
       <ul className="contact-links">
         {contactLinks.map((link, index) => (
           <li key={link.name} data-aos="fade-up" data-aos-delay={(index + 1) * 80}>
